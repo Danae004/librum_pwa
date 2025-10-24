@@ -1,0 +1,154 @@
+/* Variables CSS para Window Controls Overlay */
+:root {
+    --titlebar-height: env(titlebar-area-height, 33px);
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    
+    /* Ajustar para Window Controls Overlay */
+    padding-top: var(--titlebar-height);
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.calculator {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    /* backdrop-filter: blur(10px); */ /* ELIMINADO - Causaba error */
+}
+
+.display {
+    margin-bottom: 20px;
+}
+
+#result {
+    width: 100%;
+    height: 70px;
+    border: none;
+    background: #f8f9fa;
+    border-radius: 10px;
+    font-size: 2em;
+    text-align: right;
+    padding: 0 20px;
+    font-family: 'Courier New', monospace;
+    border: 2px solid #e9ecef;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8f9fa;
+    color: #333;
+}
+
+button:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.equals {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    grid-row: span 2;
+}
+
+.equals:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* Estilos responsivos */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    button {
+        height: 50px;
+        font-size: 1.1em;
+    }
+    
+    #result {
+        height: 60px;
+        font-size: 1.7em;
+    }
+}
+
+/* Estilos específicos para Window Controls Overlay */
+@media (display-mode: window-controls-overlay) {
+    body {
+        padding-top: var(--titlebar-height);
+    }
+    
+    .titlebar-area {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+}
+
+/* Alternativa si quieres efecto de desenfoque (opcional) */
+/* .calculator-with-blur {
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+} */

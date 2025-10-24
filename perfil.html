@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil | Librum</title>
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <img src="icons/logo.png" alt="Librum Logo" class="logo">
+    <h1>Librum</h1>
+  </header>
+
+  <main class="perfil-container">
+    <section class="perfil-card">
+      <img id="fotoPerfil" src="icons/icon192.png" alt="Foto de perfil" class="perfil-img">
+      <input type="file" id="inputFoto" accept="image/*" hidden>
+
+      <h2 id="nombreUsuario" contenteditable="true">Tu Nombre</h2>
+      <p id="descripcion" contenteditable="true">Escribe algo sobre ti...</p>
+      
+      <button onclick="editarFoto()">📸 Cambiar foto</button>
+
+      <div class="acciones">
+        <a href="index.html" class="btn-volver">🏠 Volver al inicio</a>
+        <a href="biblioteca.html" class="btn-volver">📚 Ir a biblioteca</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function editarFoto() {
+      document.getElementById('inputFoto').click();
+    }
+
+    document.getElementById('inputFoto').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('fotoPerfil').src = reader.result;
+        localStorage.setItem('fotoPerfil', reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Guardar y recuperar perfil
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+      el.addEventListener('input', () => {
+        localStorage.setItem(el.id, el.textContent);
+      });
+    });
+
+    window.addEventListener('load', () => {
+      const foto = localStorage.getItem('fotoPerfil');
+      const nombre = localStorage.getItem('nombreUsuario');
+      const desc = localStorage.getItem('descripcion');
+      if (foto) document.getElementById('fotoPerfil').src = foto;
+      if (nombre) document.getElementById('nombreUsuario').textContent = nombre;
+      if (desc) document.getElementById('descripcion').textContent = desc;
+    });
+  </script>
+
+</body>
+</html>

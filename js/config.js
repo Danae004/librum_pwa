@@ -1,0 +1,1 @@
+window.GOOGLE_BOOKS_API_KEY = "AIzaSyCMpIAQSLe3zH1y39QinFUb_oR-77m_3eY";

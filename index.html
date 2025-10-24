@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Librum 📚</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/index.css" />
+
+  <!-- Icono de pestaña -->
+  <link rel="icon" href="icons/logo.png" type="image/png" />
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Meta theme color -->
+  <meta name="theme-color" content="#4CAF50">
+
+  <!-- JS -->
+  <script src="js/config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- 🌟 Barra personalizada del Window Controls Overlay -->
+  <div id="custom-titlebar" class="titlebar-area" style="display: none;">
+    <img src="icons/logo.png" alt="Logo" class="logo-overlay">
+    <span class="title-text">Librum</span>
+  </div>
+
+  <header>
+    <div class="header-logo">
+      <img src="icons/logo.png" alt="Librum Logo" class="logo">
+      <h1>Librum 📖</h1>
+    </div>
+    <nav class="navbar">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="mislibros.html">Mis Libros</a>
+      <a href="frases.html">Frases</a>
+      <a href="perfil.html">Perfil</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Bienvenido a Librum 💫</h2>
+    <p>Tu rincón literario digital donde puedes descubrir, guardar y disfrutar tus libros favoritos.</p>
+
+    <section class="contexto">
+      <h3>¿Quiénes somos?</h3>
+      <p>Desarrollé esta PWA para la clase del profesor Víctor. Es un proyecto donde pude unir dos cosas que amo: la tecnología y la literatura, creando un espacio digital que inspira y conecta con la lectura de manera divertida y práctica.</p>
+    </section>
+
+    <div class="botones-inicio">
+      <a href="explorar-libros.html" class="btn-explorar">Explorar libros</a>
+      <a href="perfil.html" class="btn-login">Ir a mi perfil</a>
+    </div>
+
+    <div class="frase">
+      <p>"Un lector vive mil vidas antes de morir, aquel que nunca lee vive solo una." <br>— *George R.R. Martin*</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Librum - Hasta que el cuerpo colapsó y logró algo más grande que él mismo D.</p>
+  </footer>
+
+  <!-- ✅ Registro del Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('✅ Service Worker registrado!', reg))
+        .catch(err => console.error('❌ Error al registrar SW:', err));
+    }
+
+    // 🧠 Control del Window Controls Overlay
+    if (navigator.windowControlsOverlay) {
+      const titlebar = document.getElementById('custom-titlebar');
+
+      // Mostrar la barra si el navegador soporta el overlay
+      const updateOverlay = () => {
+        const visible = navigator.windowControlsOverlay.visible;
+        titlebar.style.display = visible ? 'flex' : 'none';
+        document.body.classList.toggle('with-overlay', visible);
+      };
+
+      navigator.windowControlsOverlay.addEventListener('geometrychange', updateOverlay);
+      updateOverlay();
+    }
+  </script>
+</body>
+</html>
